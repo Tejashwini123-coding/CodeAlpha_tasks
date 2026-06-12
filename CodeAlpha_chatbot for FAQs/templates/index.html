@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FAQ Chatbot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>FAQ Chatbot</h1>
+
+    <input type="text" id="question" placeholder="Ask a question">
+    <button onclick="sendQuestion()">Send</button>
+
+    <div id="response"></div>
+</div>
+
+<script>
+function sendQuestion() {
+
+    let question = document.getElementById("question").value;
+
+    fetch("/chat", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body: "question=" + encodeURIComponent(question)
+    })
+    .then(response => response.json())
+    .then(data => {
+        document.getElementById("response").innerHTML =
+        "<b>Bot:</b> " + data.answer;
+    });
+}
+</script>
+
+</body>
+</html>
